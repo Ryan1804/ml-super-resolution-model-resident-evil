@@ -1,0 +1,17 @@
+.venv/
+
+__pycache__/
+
+*.pyc
+
+checkpoints/
+
+outputs/
+
+logs/
+
+data/
+
+.idea/
+
+.vscode/
