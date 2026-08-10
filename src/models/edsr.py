@@ -3,6 +3,8 @@ import torch.nn as nn
 
 #Definition of the Compact ESDR structure with reduced number of Residual Blocks due to hardware limitations
 
+SCALE = 2
+
 class ResidualBlock(nn.Module):
 
     def __init__(self, channels=64, res_scale=0.1):
@@ -43,54 +45,32 @@ class Upsampler(nn.Module):
 
         super().__init__()
 
-        layers = []
-
-        if scale == 4:
-
-            layers.append(
-                nn.Conv2d(
-                    channels,
-                    channels * 4,
-                    kernel_size=3,
-                    padding=1
-                )
-            )
-
-            layers.append(
-                nn.PixelShuffle(2)
-            )
-
-            layers.append(
-                nn.Conv2d(
-                    channels,
-                    channels * 4,
-                    kernel_size=3,
-                    padding=1
-                )
-            )
-
-            layers.append(
-                nn.PixelShuffle(2)
-            )
-
-        else:
-
+        if scale != 2:
             raise ValueError(
-                "Este Upsampler suporta scale=4."
+                "Este Upsampler suporta SCALE = 2 apenas."
             )
 
-        self.body = nn.Sequential(*layers)
+        self.body = nn.Sequential(
+
+            nn.Conv2d(
+                channels,
+                channels * 4,
+                kernel_size=3,
+                padding=1
+            ),
+
+            nn.PixelShuffle(2)
+        )
 
     def forward(self, x):
 
         return self.body(x)
-
-
+    
 class EDSR(nn.Module):
 
     def __init__(
         self,
-        scale=4,
+        scale=SCALE,
         channels=64,
         num_blocks=8
     ):
