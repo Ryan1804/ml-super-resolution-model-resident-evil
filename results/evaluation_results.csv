@@ -1,2 +1,0 @@
-model,scale,test_images,checkpoint_epoch,test_loss,test_psnr,test_ssim
-EDSR,2,301,99,0.014282671276764617,30.693588256835938,0.8772406578063965
